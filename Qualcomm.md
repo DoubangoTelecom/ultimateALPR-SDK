@@ -67,11 +67,19 @@ $QAIRT_HOME/bin/$ABI/qnn-platform-validator --backend dsp --coreVersion
 ```
 will produce (on [Radxa Dragon Q6A](https://radxa.com/products/dragon/q6a/)):
 ```shell-session
-Core Version      : Hexagon Architecture V68
+*********** Results Summary ***********
+Backend = DSP
+{
+  Backend Hardware  : Supported
+  Backend Libraries : Found
+  Library Version   : Not Queried
+  Core Version      : Hexagon Architecture V68
+  Unit Test         : Not Queried
+}
 ```
-So, our platform version is `V68`, set it:
+So, our platform version is `68`, set it:
 ```console
-export HEXV=v68
+export HEXV=68
 ```
 
 <a name="4_run_benchmark"></a>
@@ -85,8 +93,8 @@ It's very important to notice how the env vars `ADSP_LIBRARY_PATH` and `LD_LIBRA
 cd binaries/linux/aarch64
 chmod +x ./benchmark
 ### !!! next code is a single line !!! ###
-ADSP_LIBRARY_PATH="$QAIRT_HOME/lib/hexagon-$HEXV/unsigned" \
-LD_LIBRARY_PATH=.:$QAIRT_HOME/lib/$ABI:$QAIRT_HOME/lib/hexagon-$HEXV/unsigned:$LD_LIBRARY_PATH \
+ADSP_LIBRARY_PATH="$QAIRT_HOME/lib/hexagon-v$HEXV/unsigned" \
+LD_LIBRARY_PATH=.:$QAIRT_HOME/lib/$ABI:$QAIRT_HOME/lib/hexagon-v$HEXV/unsigned:$LD_LIBRARY_PATH \
 ./benchmark --parallel true --batching_mode auto --backend tflite[ext=$QAIRT_HOME/lib/$ABI/libQnnTFLiteDelegate.so] \
 --assets ../../../assets --image ../../../assets/images/lic_us_1280x720.jpg --loops 5000
 ```
@@ -110,7 +118,7 @@ Our benchmark numbers show that the SDK runs at [`310 fps`](https://www.doubango
   - 1. the NPU/GPU vendors do not use the same metrics to measure the numer of TOPS
   - 2. or, TfLite delegate isn't that efficient.
   
-IMO option [i] is the most likely because Jetson Orin Nano runs at [472 fps](https://www.doubango.org/SDKs/anpr/docs/Benchmark.html#nvidia-jetson) with an advertised 40 TOPS (INT8) GPU and a solid/clean TensorRT optimized plans. FLOAT32 models/plans are used on Orin but we also tested INT8 models and noticed marginal speed up.
+IMO option [i] is the most likely because Jetson Orin Nano runs at [472 fps](https://www.doubango.org/SDKs/anpr/docs/Benchmark.html#nvidia-jetson) with an advertised 40 TOPS (INT8) GPU and a solid/clean TensorRT optimized plans. FLOAT16 models/plans are used on Orin but we also tested INT8 models and noticed marginal speed up.
 
 At https://aihub.qualcomm.com/iot/models/yolov8_det Qualcomm shows NPU performance numbers using various frameworks (ONNX, Qualcomm AI Runtime, TfLite delegate...) and the results show that TfLite is the fastest. So, we're using the most efficient way to perform inference on Hexagon NPUs. **Disclaimer: we do NOT use YOLO.**
 

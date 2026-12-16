@@ -210,7 +210,7 @@ public class Recognizer {
     * pattern: ]0.f, 1.f]
     * More info: https://www.doubango.org/SDKs/anpr/docs/Configuration_options.html#pyramidal-search-minscore
     */
-   static final double CONFIG_PYRAMIDAL_SEARCH_MINSCORE = 0.2; // 20%
+   static final double CONFIG_PYRAMIDAL_SEARCH_MINSCORE = 0.3; // 30%
 
    /**
     * Minimum image size (max[width, height]) in pixels to trigger pyramidal search.
@@ -368,7 +368,7 @@ public class Recognizer {
     * pattern: ]0.f, 1.f]
     * More info: https://www.doubango.org/SDKs/anpr/docs/Configuration_options.html#recogn-minscore
     */
-   static final double CONFIG_RECOGN_MINSCORE = 0.2; // 20%
+   static final double CONFIG_RECOGN_MINSCORE = 0.05; // 5%
 
 
    public static void main(String[] args) throws IllegalArgumentException, FileNotFoundException, IOException {

@@ -49,13 +49,14 @@ int main(int argc, char *argv[])
 	}
 
 	// Build JSON string
-	std::string jsonConfig = std::string("\"platform\": \"auto\", \"backend\": \"auto\",");
+	std::string jsonConfig = std::string("\"platform\": \"auto\", \"backend\": \"auto\"");
 	if (args.find("--assets") != args.end()) {
 		std::string assetsFolder = args["--assets"];
 #if defined(_WIN32)
 		std::replace(assetsFolder.begin(), assetsFolder.end(), '\\', '/');
 #endif
-		jsonConfig += std::string("\"assets_folder\": \"") + assetsFolder + std::string("\"");
+		jsonConfig += (jsonConfig.empty() ? "" : ",")
+			+ std::string("\"assets_folder\": \"") + assetsFolder + std::string("\"");
 	}
 	if (args.find("--type") != args.end()) {
 		jsonConfig += (jsonConfig.empty() ? "" : ",")

@@ -49,7 +49,7 @@ JSON_CONFIG = {
     "detect_miniou": 0.4,
 
     "pyramidal_search_enabled": True,
-    "pyramidal_search_minscore": 0.2,
+    "pyramidal_search_minscore": 0.3,
     "pyramidal_search_min_image_size_inpixels": 800,
     "pyramidal_search_miniou": 0.4,
 

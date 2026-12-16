@@ -33,6 +33,16 @@ To check if all dependencies can be found:
   - Linux: `ldd libplugin_dl_trt.so`
   - Windows: Use [Dependency Walker](https://www.dependencywalker.com/) on [binaries/windows/x86_64/plugin_dl_trt.dll](../../../binaries/windows/x86_64/plugin_dl_trt.dll)
 
+You may run the benchmark app like this:
+```
+LD_LIBRARY_PATH=../../../binaries/linux/x86_64:/home/TensorRT-10.16.1.11/lib:$LD_LIBRARY_PATH ./benchmark \
+    --image "../../../assets/images/lic_us_1280x720.jpg" \
+    --assets ../../../assets \
+    --backend "trt" \
+    --loops 5000 \
+    --parallel true
+```
+
 <a name="gpu-acceleration-tensorrt-install-jetson"></a>
 ### NVIDIA Jetson ###
 We recommend putting the device in maximum performance mode (`sudo nvpmodel -m 2` on Jetson Nano Orin or `sudo nvpmodel -m 0` on Jetson Nano B01) before running the script.

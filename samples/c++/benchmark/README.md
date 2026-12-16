@@ -142,11 +142,12 @@ benchmark.exe ^
 
 | | trt           | vino[cpu]    | vino[gpu] | onnx[cuda]    |  onnx[none]    | tflite[xnnpack]| tflite[none] |
 | --- | --- | --- | --- | --- | --- | --- |--- |
-| AMD Ryzen 7 9800X3D 8-Core<br/>(NVIDIA RTX 5060 GPU)<br/>(Windows 11) | 875.17 | 405.65 | -- | 572.17 | 126.32 | 233.66 | 8.92 |
-| AMD Ryzen 9 7950X 16-Core<br/>(NVIDIA RTX 4060 GPU)<br/>(Ubuntu 22) | 595.32 | 269.15 | -- | 338.41 | 84.78 | 76.35 | 16.69 |
+| AMD Ryzen 7 9800X3D 8-Core<br/>(NVIDIA RTX 5060 GPU)<br/>(Windows 11) | 932.58 | 405.65 | -- | 572.17 | 126.32 | 233.66 | 8.92 |
+| AMD Ryzen 9 7950X 16-Core<br/>(NVIDIA RTX 4060 GPU)<br/>(Ubuntu 22) | 644.41 | 269.15 | -- | 338.41 | 84.78 | 76.35 | 16.69 |
 | Mobile Intel i7-12650H<br/>(Intel GPU)<br/>(Windows 11) | -- | 120.48 | 44.95 | -- | 50.65 | 81.35 | 3.61 |
 
-Important to note that you must [generate the optimized models](../../../GPGPU.md#ggpu-acceleration-tensorrt) if you're planning to use TensorRT (`trt` backend).
+ - Important to note that you must [generate the optimized models](../../../GPGPU.md#ggpu-acceleration-tensorrt) if you're planning to use TensorRT (`trt` backend).
+ - We recommend running the benchmark app at least 5000 times (`--loops 5000`) for the GPU backend
 
 <a name="peformance-numbers-mobile"></a>
 ## Mobile (Linux aarch64) ##
@@ -164,16 +165,16 @@ LD_LIBRARY_PATH=../../../binaries/linux/aarch64:$LD_LIBRARY_PATH ./benchmark \
 <a name="peformance-numbers-mobile-jetson"></a>
 ### NVIDIA Jetson ###
 
-Important to note that you must [generate the optimized models](../../../GPGPU.md#gpu-acceleration-tensorrt-install-jetson) if you're planning to use TensorRT TensorRT (`trt` backend).
-
-We recommend putting the device in maximum performance mode (`sudo nvpmodel -m 2` on Jetson Nano Orin or `sudo nvpmodel -m 0` on Jetson Nano B01) before running the script.
+ - Important to note that you must [generate the optimized models](../../../GPGPU.md#gpu-acceleration-tensorrt-install-jetson) if you're planning to use TensorRT TensorRT (`trt` backend).
+ - We recommend putting the device in maximum performance mode (`sudo nvpmodel -m 2` on Jetson Nano Orin or `sudo nvpmodel -m 0` on Jetson Nano B01) before running the script.
+ - We recommend running the benchmark app at least 5000 times (`--loops 5000`) for the GPU backend
 
 To check if your NVIDIA Jetson is running in maximum performance mode, run `sudo nvpmodel -q` to view the active power mode and `sudo jetson_clocks --show` to verify if the clocks are locked at maximum frequency.
 
 | | trt           |tflite[xnnpack]| tflite[none]  | onnx          |
 | --- | --- | --- | --- | --- |
-| Jetson Nano Orin<br/>(Jetpack 7.2.0) | 472.89 | 49.78 | 20.46 | 22.09 |
-| Jetson Nano B01<br/>(Jetpack 4.6.6) | 37.31 | -- | -- | -- |
+| Jetson Nano Orin<br/>(Jetpack 7.2.0) | 560.08 | 49.78 | 20.46 | 22.09 |
+| Jetson Nano B01<br/>(Jetpack 4.6.6) | 40.08 | -- | -- | -- |
 
 <a name="peformance-numbers-mobile-rpi"></a>
 ### Raspberry Pi ###
@@ -201,6 +202,7 @@ Please also note that Hailo uses different OCR models and may produce difference
 
  - Android and Linux uses the exact same QINT8 models but the latter is faster because it is 100% C++ while the former uses a JNI (Java) wrapper.
  - The Android project contains only TensorflowLite models, you need to change **sdk/build.gradle** to include everything: from `assets.srcDirs += ['../../../assets/models.tflite']` to `assets.srcDirs += ['../../../assets/models']`.
+ - We recommend running the benchmark app at least 5000 times (`--loops 5000`) for the NPU backend
 
 <a name="peformance-numbers-mobile-rock5b"></a>
 ### Radxa rock 5b (rk3588 NPU) ###
@@ -212,6 +214,7 @@ Please also note that Hailo uses different OCR models and may produce difference
 
  - Android and Linux uses the exact same QINT8 models but the latter is faster because it is 100% C++ while the former uses a JNI (Java) wrapper.
  - The Android project contains only TensorflowLite models, you need to change **sdk/build.gradle** to include everything: from `assets.srcDirs += ['../../../assets/models.tflite']` to `assets.srcDirs += ['../../../assets/models']`.
+ - We recommend running the benchmark app at least 5000 times (`--loops 5000`) for the NPU backend
 
 <a name="peformance-numbers-mobile-dragon"></a>
 ### Radxa Dragon Q6A (Qualcomm Hexagon NPU) ###
@@ -221,6 +224,8 @@ Please also note that Hailo uses different OCR models and may produce difference
 | Dragon Q6A (QCS6490) | 301.04 | 43.06 | 19.97 | 16.67 |
 
 Check [here](../../../Qualcomm.md) on how to configure the SDK to run on Qualcomm Hexagon Tensor Processor (HTP).
+
+ - We recommend running the benchmark app at least 5000 times (`--loops 5000`) for the NPU backend
 
 <a name="peformance-numbers-mobile-s24"></a>
 ### Samsung Galaxy S24 ###

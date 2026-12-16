@@ -214,7 +214,7 @@ namespace recognizer
          * pattern: ]0.f, 1.f]
          * More info: https://www.doubango.org/SDKs/anpr/docs/Configuration_options.html#pyramidal-search-minscore
          */
-        const double CONFIG_PYRAMIDAL_SEARCH_MINSCORE = 0.2; // 20%
+        const double CONFIG_PYRAMIDAL_SEARCH_MINSCORE = 0.3; // 30%
 
         /**
          * Minimum image size (max[width, height]) in pixels to trigger pyramidal search.
@@ -338,7 +338,7 @@ namespace recognizer
          * JSON name: "recogn_charset"
          * Default: "latin"
          * type: string
-         * pattern: "latin" | "korean" | "chinese" | "brazilian" | "israeli"
+         * pattern: "latin" | "korean" | "chinese"
          * More info: https://www.doubango.org/SDKs/anpr/docs/Configuration_options.html#recogn-charset
          */
         const String CONFIG_RECOGN_CHARSET = "latin";
@@ -372,7 +372,7 @@ namespace recognizer
          * pattern: ]0.f, 1.f]
          * More info: https://www.doubango.org/SDKs/anpr/docs/Configuration_options.html#recogn-minscore
          */
-        const double CONFIG_RECOGN_MINSCORE = 0.2; // 20%
+        const double CONFIG_RECOGN_MINSCORE = 0.05; // 5%
 
 
         static void Main(String[] args)
